@@ -56,7 +56,6 @@ class DefaultFirebaseOptions {
     projectId: 'banico-ce786',
     storageBucket: 'banico-ce786.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDzS5BKd-maUrGODo1ciB12ks9bukoDmAI',
     appId: '1:935955024731:ios:3e35747b57ac92fdb3a87e',
@@ -65,7 +64,6 @@ class DefaultFirebaseOptions {
     storageBucket: 'banico-ce786.firebasestorage.app',
     iosBundleId: 'com.example.banicoNavigationApp',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyDzS5BKd-maUrGODo1ciB12ks9bukoDmAI',
     appId: '1:935955024731:ios:3e35747b57ac92fdb3a87e',

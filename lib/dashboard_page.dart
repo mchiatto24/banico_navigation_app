@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'student_crud_page.dart';
+import 'image_upload_page.dart';
 
 class DashboardPage extends StatelessWidget {
   final String username;
 
   const DashboardPage({
-    super.key, required this.username,
+    super.key, 
+    required this.username,
   });
 
   @override
@@ -63,6 +66,19 @@ class DashboardPage extends StatelessWidget {
               ),
             ],
           ),
+        ),
+
+        const SizedBox(height: 20),
+        ElevatedButton.icon(
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => const StudentCrudPage(),
+                ),
+            );
+          },
+          icon: const Icon(Icons.storage),
+          label: const Text('Manage Student Records'),
         ),
         ],
       ),
