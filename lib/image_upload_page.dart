@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:typed_data';
  
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
  
@@ -93,9 +95,15 @@ class _ImageUploadPageState extends State<ImageUploadPage> {
   Future<void> uploadImage() async {
     if (busy) return;
  
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || user.isAnonymous) {
+      showMessage('Please log in before uploading');
+      return;
+    }
+
     final bytes = selectedBytes;
     final filename = selectedName;
- 
+
     if (bytes == null || filename == null) {
       showMessage('Select an image first.');
       return;
@@ -150,6 +158,29 @@ class _ImageUploadPageState extends State<ImageUploadPage> {
  
       if (secureUrl is! String || secureUrl.isEmpty) {
         throw Exception('No image URL was returned.');
+      }
+
+      if (FirebaseAuth.instance.currentUser?.uid != user.uid) {
+        throw Exception('The account changed during upload.');
+      }
+
+      try {
+        await FirebaseFirestore.instance
+            .collection('users')
+            .doc(user.uid)
+            .collection('uploads')
+            .add({
+              'imageUrl': secureUrl,
+              'publicId': data['public_id'] as String,
+              'createAt': FieldValue.serverTimestamp(),
+            });
+            
+      } catch (_) {
+        throw Exception(
+          'The image reached Cloudinary, but its record '
+          'could not be saved in Firestore. '
+          'Check the database before uploading again.',
+        );
       }
  
       if (!mounted) return;
